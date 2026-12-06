@@ -1,0 +1,33 @@
+# Builds and publishes a release when a version tag (for example v1.1.0) is pushed.
+# Uses only free GitHub-hosted macOS runners; no Apple Developer account is needed.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches VERSION
+        if: startsWith(github.ref, 'refs/tags/')
+        run: test "v$(cat VERSION)" = "${GITHUB_REF_NAME}"
+      - name: Test and package
+        env:
+          GITHUB_REPO: ${{ github.repository }}
+        run: ./release.sh
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A version with a dash (1.2.1-beta.1) is published as a pre-release.
+          PRE=""; case "$GITHUB_REF_NAME" in *-*) PRE="--prerelease";; esac
+          gh release create "$GITHUB_REF_NAME" build/*.dmg build/*.dmg.sha256 $PRE \
+            --title "SC2 Campaign Manager $GITHUB_REF_NAME" \
+            --notes-file <(awk "/^## /{n++} n==1" CHANGELOG.md)

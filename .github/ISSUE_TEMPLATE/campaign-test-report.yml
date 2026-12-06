@@ -1,0 +1,40 @@
+name: Campaign test report
+description: Tell us whether a campaign works on your Mac (especially Heart of the Swarm, Legacy of the Void and Nova Covert Ops)
+labels: ["testing"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Only Wings of Liberty has been played on a Mac so far. Your report fills the table in `docs/TESTING.md`.
+  - type: input
+    id: campaign
+    attributes:
+      label: Campaign name and version
+      placeholder: "Example: Raynor has Gone Rogue(like)! 1.09.5"
+    validations:
+      required: true
+  - type: dropdown
+    id: replaces
+    attributes:
+      label: Which game campaign does it replace?
+      options: [Wings of Liberty, Heart of the Swarm, Legacy of the Void (with prologue), Legacy of the Void (without prologue), Nova Covert Ops]
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options: [Works (played the first mission), Installs but the game does not show it, Game crashes or missions fail to load, Other]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: macOS, Apple silicon or Intel, and the app version (shown in the console log)
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Click Copy in the app's console and paste it here.
+      render: text

@@ -1,0 +1,24 @@
+SC2 Campaign Manager (unofficial Mac port)
+==========================================
+
+1. Drag "SC2 Campaign Manager" onto the Applications folder.
+
+2. The first time, macOS says it can't verify the app. This is normal: the app is free,
+   open source and not signed with a paid Apple Developer ID.
+
+   macOS 15 or later:
+     - Double-click the app once and close the warning.
+     - Open System Settings > Privacy & Security, scroll down, click "Open Anyway"
+       next to "SC2 Campaign Manager", and confirm.
+
+   macOS 13 or 14:
+     - Right-click (or Control-click) the app > Open > Open.
+
+   Alternative for any version, in Terminal:
+     xattr -dr com.apple.quarantine "/Applications/SC2 Campaign Manager.app"
+
+   You only need to do this once.
+
+3. Full guide, FAQ and source code: see README.md and docs/INSTALL.md in the project.
+
+Not affiliated with Blizzard Entertainment. Based on SC2CCM by 7thAce and GiantGrantGames (MIT).
